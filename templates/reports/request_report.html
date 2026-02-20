@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Request Report</h2>
+<table class="table table-sm">
+  <thead>
+    <tr><th>Employee</th><th>Item</th><th>Qty</th><th>Status</th><th>Requested</th></tr>
+  </thead>
+  <tbody>
+    {% for r in requests_list %}
+    <tr>
+      <td>{{ r.employee.username }}</td>
+      <td>{{ r.item.name }}</td>
+      <td>{{ r.quantity }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ r.request_date|date:'Y-m-d' }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No requests</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

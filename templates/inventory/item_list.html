@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Items</h2>
+  {% if perms.inventory.add_item %}
+  <a class="btn btn-primary" href="{% url 'inventory:item-add' %}">Add Item</a>
+  {% endif %}
+</div>
+
+<form method="get" class="row g-2 mb-3">
+  <div class="col-auto">
+    <input name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Search name or supplier">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-secondary">Search</button>
+  </div>
+</form>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Supplier</th>
+      <th>Qty</th>
+      <th>Reorder</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in object_list %}
+    <tr class="{% if item.quantity <= item.reorder_level %}table-warning{% endif %}">
+      <td>{{ item.name }}</td>
+      <td>{{ item.category.name }}</td>
+      <td>{{ item.supplier.name }}</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ item.reorder_level }}</td>
+      <td class="text-end">
+        {% if perms.inventory.change_item %}
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'inventory:item-edit' item.pk %}">Edit</a>
+        {% endif %}
+        {% if perms.inventory.delete_item %}
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'inventory:item-delete' item.pk %}">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No items found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+  {% if is_paginated %}
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+    {% else %}
+    <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+
+    {% if page_obj.has_next %}
+    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+    {% else %}
+    <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+  {% endif %}
+</nav>
+{% endblock %}

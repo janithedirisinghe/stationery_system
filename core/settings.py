@@ -37,8 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'users',
-    'inventory',
+    'users.apps.UsersConfig',
+    'inventory.apps.InventoryConfig',
     'requests',
     'reports',
 ]
@@ -120,6 +120,11 @@ USE_I18N = True
 USE_TZ = True
 
 
+
+# Authentication
+LOGIN_URL = 'users:login'
+LOGOUT_REDIRECT_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'users:role-redirect'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/

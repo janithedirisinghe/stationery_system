@@ -16,9 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from reports.views import dashboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', dashboard, name='dashboard'),
     path('items/', include('inventory.urls')),
     path('requests/', include('requests.urls')),
     path('users/', include('users.urls')),

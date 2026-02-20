@@ -16,5 +16,10 @@ class ItemRequest(models.Model):
     request_date = models.DateTimeField(auto_now_add=True)
     decision_date = models.DateTimeField(null=True, blank=True)
 
+    class Meta:
+        permissions = [
+            ("approve_request", "Can approve item requests"),
+        ]
+
     def __str__(self):
         return f"{self.employee.username} - {self.item.name} - {self.status}"

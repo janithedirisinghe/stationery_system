@@ -6,7 +6,7 @@ class CustomLoginView(LoginView):
     template_name = 'users/login.html'
 
 class CustomLogoutView(LogoutView):
-    next_page = 'login'
+    next_page = 'users:login'
 
 @login_required
 def role_based_redirect(request):
@@ -18,4 +18,4 @@ def role_based_redirect(request):
     elif user.groups.filter(name='Employee').exists():
         return redirect('requests:item-request-list')
     else:
-        return redirect('login')
+        return redirect('users:login')
