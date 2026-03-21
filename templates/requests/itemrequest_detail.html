@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Request Detail</h2>
+<!-- ...existing request details... -->
+
+{% if perms.requests.approve_request and request.user.groups.all.0.name == object.current_step.group.name %}
+<form method="post">
+    {% csrf_token %}
+    <textarea name="comments" placeholder="Comments"></textarea>
+    <button type="submit" name="action" value="approve">Approve</button>
+    <button type="submit" name="action" value="reject">Reject</button>
+</form>
+{% endif %}
+
+{% for log in object.approval_logs.all %}
+    <div>
+        Step: {{ log.step.step_order }} ({{ log.step.group.name }})<br>
+        By: {{ log.approved_by }}<br>
+        Action: {{ log.action }}<br>
+        At: {{ log.timestamp }}<br>
+        Comments: {{ log.comments }}
+    </div>
+{% endfor %}
+{% endblock %}

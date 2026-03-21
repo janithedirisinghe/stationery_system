@@ -4,25 +4,29 @@ from django.dispatch import receiver
 from django.contrib.auth.models import Group, Permission
 
 
+
+# RBAC: Default groups/roles for Stationery System
 DEFAULT_ROLES = {
-    'Admin': {
-        'all_permissions': True,  # give Admin all permissions
-    },
-    'Storekeeper': {
+    'Manager': {
         'permissions': [
             # inventory
-            'add_item', 'change_item', 'delete_item', 'view_item',
-            'add_stocktransaction', 'change_stocktransaction', 'view_stocktransaction',
             'add_supplier', 'change_supplier', 'delete_supplier', 'view_supplier',
+            'add_item', 'change_item', 'delete_item', 'view_item',
             'add_category', 'change_category', 'delete_category', 'view_category',
             # requests
-            'approve_request', 'change_itemrequest', 'view_itemrequest',
+            'approve_request', 'view_itemrequest', 'change_itemrequest',
+            # reports
+            'view_stocktransaction',
         ]
     },
     'Employee': {
         'permissions': [
-            'view_item',
             'add_itemrequest', 'view_itemrequest',
+        ]
+    },
+    'Supplier': {
+        'permissions': [
+            'view_item',
         ]
     }
 }

@@ -73,7 +73,6 @@ def approve_request(request, pk):
     )
 
     req.status = 'Approved'
-    req.approved_by = request.user
     req.decision_date = timezone.now()
     req.save()
     messages.success(request, 'Request approved and stock updated.')
@@ -89,7 +88,6 @@ def reject_request(request, pk):
         return redirect('requests:item-request-list')
 
     req.status = 'Rejected'
-    req.approved_by = request.user
     req.decision_date = timezone.now()
     req.save()
     messages.info(request, 'Request rejected.')

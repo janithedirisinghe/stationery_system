@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
 from inventory.models import Item, StockTransaction
 from requests.models import ItemRequest
-from django.db.models import F
+from django.db.models import F, Sum
 
 @login_required
 def stock_report(request):
@@ -19,7 +19,7 @@ def dashboard(request):
     from django.utils import timezone
     from datetime import timedelta
     since = timezone.now() - timedelta(days=30)
-    monthly_usage = StockTransaction.objects.filter(transaction_type='OUT', timestamp__gte=since).aggregate(total=models.Sum('quantity'))['total'] or 0
+    monthly_usage = StockTransaction.objects.filter(transaction_type='OUT', timestamp__gte=since).aggregate(total=Sum('quantity'))['total'] or 0
     context = {
         'total_items': total_items,
         'low_stock_items': low_stock_items,
